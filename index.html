@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GREEN CAMPUS 智能校园节能平台</title>
+<style>
+:root{--g:#17633a;--g2:#2f8b50;--p:#eaf5e9;--bg:#f5f8f5;--line:#e4ece5;--muted:#718078}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Microsoft YaHei",sans-serif;color:#183528}
+.app{max-width:1050px;margin:24px auto;padding:0 16px}header{background:linear-gradient(120deg,#103d29,#247447);color:white;border-radius:22px;padding:25px}
+.brand{font-size:22px;font-weight:bold;letter-spacing:1px}.brand span{display:inline-grid;place-items:center;background:#d9f1cf;color:var(--g);width:43px;height:43px;border-radius:13px;margin-right:10px}
+header h1{font-size:27px;margin:22px 0 6px}header p{color:#d5eadb;margin:0}.tag{display:inline-block;margin-top:14px;background:#d7f0d7;color:#185b35;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:bold}
+nav{display:flex;gap:8px;margin:17px 0}button,select{font:inherit;cursor:pointer}nav button{border:1px solid var(--line);background:white;color:#42604d;border-radius:11px;padding:11px 18px;font-weight:600}nav button.active,.primary{background:var(--g);color:white;border-color:var(--g)}
+main{background:white;border:1px solid var(--line);border-radius:20px;padding:23px;min-height:470px}.page{display:none}.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.heading h2{font-size:21px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#f6faf6;border:1px solid #e8f0e8;border-radius:15px;padding:16px}.stat label{display:block;color:var(--muted);font-size:13px;margin:9px 0 5px}.stat strong{font-size:24px;color:var(--g)}.stat small{font-size:12px;color:var(--g2)}
+.panel{border:1px solid var(--line);border-radius:15px;padding:17px;margin-top:17px}.panel h3{margin:0 0 12px;font-size:16px}
+.bars{height:170px;display:flex;align-items:end;justify-content:space-around;gap:12px;border-bottom:1px solid var(--line);padding:8px}.barwrap{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;flex:1}.bar{width:35px;background:linear-gradient(#75bf80,#247447);border-radius:7px 7px 0 0}.barwrap span{font-size:12px;color:var(--muted)}
+.notice{background:#fff8e7;border:1px solid #f2e4bc;border-radius:13px;padding:14px;margin-top:16px;color:#75551b}.notice button{margin-top:9px;border:1px solid #d6bd79;background:white;color:#795a1c;border-radius:9px;padding:8px 12px}
+select{border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:#183528}.room{display:flex;gap:8px;margin:14px 0}.room button{border:1px solid var(--line);background:#f8faf8;padding:9px 14px;border-radius:9px}.room button.active{background:var(--p);border-color:#a8d2ad;color:var(--g)}
+.device{display:flex;align-items:center;gap:13px;padding:16px 0;border-bottom:1px solid var(--line)}.device:last-child{border:0}.ico{width:43px;height:43px;background:#f0f6f0;border-radius:12px;display:grid;place-items:center;font-size:22px}.info{flex:1}.info small{display:block;color:var(--muted);margin-top:4px}
+.switch{position:relative;width:47px;height:26px}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;background:#c8d2ca;border-radius:30px;cursor:pointer}.slider:before{content:"";position:absolute;width:18px;height:18px;left:4px;top:4px;background:white;border-radius:50%;transition:.2s}.switch input:checked+.slider{background:var(--g2)}.switch input:checked+.slider:before{transform:translateX(21px)}
+.pill{font-size:12px;padding:6px 10px;border-radius:30px;background:#f0f3f0;color:#526158}.good{background:#e5f4e7;color:#24703c}.warn{background:#fff2d7;color:#95640e}
+.primary,.secondary{border-radius:10px;padding:10px 14px;border:1px solid var(--line)}.secondary{background:white;color:var(--g)}.report{background:var(--p);border-radius:15px;padding:20px}.report strong{font-size:38px;color:var(--g)}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.twocol div{background:#f7faf7;border:1px solid var(--line);border-radius:12px;padding:14px}.twocol b{display:block;font-size:22px;margin-top:5px}
+footer{text-align:center;color:#849188;font-size:12px;padding:20px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173f2b;color:white;padding:12px 17px;border-radius:11px;opacity:0;transition:.2s}.toast.show{opacity:1}
+@media(max-width:680px){.app{margin:10px auto;padding:0 9px}header,main{padding:17px}.grid{grid-template-columns:1fr 1fr}.heading{align-items:flex-start;flex-direction:column}nav button{flex:1;padding:10px 5px;font-size:13px}.room{flex-wrap:wrap}}
+</style></head><body><div class="app">
+<header><div class="brand"><span>🌱</span>GREEN CAMPUS</div><h1>让校园更绿色</h1><p>智能监测 · 节约能源 · 低碳生活</p><div class="tag">SDG 13 · 气候行动</div></header>
+<nav><button class="active" data-page="home">校园总览</button><button data-page="devices">设备管理</button><button data-page="reports">节能报告</button></nav>
+<main>
+<section class="page active" id="home"><div class="heading"><div><h2>校园能源总览</h2><div class="sub">今日校园能源情况 · 演示数据</div></div><span class="pill good">● 系统运行正常</span></div>
+<div class="grid"><div class="stat">⚡<label>今日用电量</label><strong>820 <small>kWh</small></strong><br><small>较上期下降12%</small></div><div class="stat">🍃<label>节能率</label><strong>20%</strong><br><small>模拟统计数据</small></div><div class="stat">🏫<label>管理教室</label><strong>24 <small>间</small></strong><br><small>校园设备管理</small></div><div class="stat">🔔<label>节能提醒</label><strong>3 <small>条</small></strong><br><small>建议及时检查</small></div></div>
+<div class="panel"><h3>每周能源使用趋势</h3><div class="sub">每日用电量（kWh）</div><div class="bars" id="week"></div></div>
+<div class="notice"><b>⚠ 节能提醒</b><div class="sub" style="color:#75551b">部分教室可能存在无人时空调和照明持续运行的情况，建议检查设备状态。</div><button onclick="page('devices')">前往设备管理 →</button></div></section>
+<section class="page" id="devices"><div class="heading"><div><h2>教室设备管理</h2><div class="sub">选择教室，查看并切换设备状态</div></div><span class="pill">交互演示</span></div>
+<div class="sub">选择教室</div><div class="room"><button class="active" data-room="A-302">A-302</button><button data-room="A-301">A-301</button><button data-room="B-201">B-201</button></div>
+<div class="panel"><div class="heading"><h3 id="roomname">A-302 教室</h3><span id="occupancyLabel" class="pill warn">无人使用</span></div>
+<div class="device"><div class="ico">👥</div><div class="info"><b>教室使用状态</b><small>切换是否有人使用</small></div><label class="switch"><input id="occupied" type="checkbox"><span class="slider"></span></label></div>
+<div class="device"><div class="ico">💡</div><div class="info"><b>照明设备</b><small id="lightText">当前已开启</small></div><label class="switch"><input id="light" type="checkbox" checked><span class="slider"></span></label></div>
+<div class="device"><div class="ico">❄️</div><div class="info"><b>空调设备</b><small id="acText">当前运行中</small></div><label class="switch"><input id="ac" type="checkbox" checked><span class="slider"></span></label></div>
+<div id="advice" class="notice"><b>💡 节能建议</b><div class="sub" style="color:#75551b">当前教室无人，建议关闭仍在运行的设备。</div><button class="primary" id="off">一键关闭设备</button></div><p class="sub">提示：开关用于演示设备管理流程，不会连接真实校园设备。</p></div></section>
+<section class="page" id="reports"><div class="heading"><div><h2>节能数据报告</h2><div class="sub">校园能源使用效果统计 · 模拟数据</div></div><select id="period"><option value="now">本月</option><option value="last">上月</option></select></div>
+<div class="report"><div class="sub">本期节能率</div><strong id="rate">20%</strong><div class="sub">相比基准用电量的模拟节能比例</div></div>
+<div class="twocol"><div><span class="sub">本期用电量</span><b id="usage">800 kWh</b></div><div><span class="sub">节省电量</span><b id="saved" style="color:var(--g)">200 kWh</b></div></div>
+<div class="panel"><h3>用电量对比</h3><div class="bars" id="compare"></div><p class="sub">基准用电量：1,000 kWh。实际效果以接入设备后的真实数据为准。</p></div><div class="panel"><b>🍃 低碳校园成果</b><p class="sub">通过智能管理减少能源浪费，为校园节能减排提供数据依据。</p></div></section>
+</main><footer>GREEN CAMPUS · GREENER CAMPUS, BRIGHTER FUTURE<br>网页交互原型｜所有数据均为模拟数据</footer></div><div class="toast" id="toast">设备状态已更新</div>
+<script>
+const $=id=>document.getElementById(id);
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id))}
+document.querySelectorAll('nav button').forEach(x=>x.onclick=()=>page(x.dataset.page));
+function draw(id,vals,labs){$(id).innerHTML=vals.map((v,i)=>`<div class="barwrap"><div class="bar" style="height:${v/Math.max(...vals)*82}%"></div><span>${labs[i]}</span></div>`).join('')}
+draw('week',[950,880,820,790,720,600,550],['一','二','三','四','五','六','日']);draw('compare',[1000,800],['基准','当前']);
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2000)}
+function update(){ $('lightText').textContent=$('light').checked?'当前已开启':'当前已关闭';$('acText').textContent=$('ac').checked?'当前运行中':'当前已关闭';$('occupancyLabel').textContent=$('occupied').checked?'有人使用':'无人使用';$('occupancyLabel').className='pill '+($('occupied').checked?'good':'warn');let n=!$('occupied').checked&&($('light').checked||$('ac').checked);$('advice').style.display=n?'block':'none';if(!n&&!$('light').checked&&!$('ac').checked){$('advice').style.display='block';$('advice').innerHTML='<b>✓ 当前设备均已关闭</b><div class="sub">已减少不必要的能源消耗。</div>'}}
+['light','ac','occupied'].forEach(id=>$(id).onchange=update);$('off').onclick=()=>{$('light').checked=false;$('ac').checked=false;update();toast('演示操作成功：设备已关闭')};
+document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-room]').forEach(x=>x.classList.toggle('active',x===b));$('roomname').textContent=b.dataset.room+' 教室';$('light').checked=true;$('ac').checked=true;$('occupied').checked=false;update();toast('已切换到'+b.dataset.room)});
+$('period').onchange=e=>{let now=e.target.value==='now';$('rate').textContent=now?'20%':'15%';$('usage').textContent=now?'800 kWh':'850 kWh';$('saved').textContent=now?'200 kWh':'150 kWh';draw('compare',[1000,now?800:850],['基准','当前'])};update();
+</script></body></html>
